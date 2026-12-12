@@ -1,21 +1,18 @@
-# ANTLR4 parser for Python 3.15.2 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-##
+## ANTLR4 parser for Python 3.15.3 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ### About files:
 
-- PythonParser.g4 is the ANTLR4 parser grammar that based on the official [Python PEG grammar](https://docs.python.org/3.15/reference/grammar.html)
-
+- PythonParser.g4 is the ANTLR4 parser grammar that is based on the official [Python PEG grammar](https://docs.python.org/3.15/reference/grammar.html)
 - PythonLexerBase class
-  - handles the Python indentations
-  - creates encoding token
+  - handles Python indentation
+  - creates an ENCODING token
   - tokenizes f-string, t-string literals
 
 ### Recent changes:
 
 - updated the parser grammar for Python 3.15.3
 - added the `lazy` soft keyword
-- added Dart port
+- added Dart, Go ports
 - replaced the `if_expression` rule with a labeled alternative in the `expression` rule
 - replaced left recursion with iterative forms in six operator rules: `bitwise_or`, `bitwise_xor`, `bitwise_and`, `shift_expr`, `sum`, and `term`
 - refactored the `kwargs` parser rule to eliminate overlapping argument sequences by splitting at the first `**` argument and introduced a dedicated `double_starred_argument` rule for consistent parse tree processing
@@ -25,8 +22,8 @@ Together, these grammar optimizations resulted in an average parser speedup of a
 
 ### Tokenization Compatibility:
 
-The lexer was tested against the complete source code of the [Python Standard Lib](https://github.com/python/cpython/tree/main/Lib) directory. After some conversion required, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/python/cpython/blob/main/Lib/tokenize.py)).
-The two lists matched 100%. Naturally, this does not rule out the possibility that the lexer may still contain bugs.
+The lexer was tested against the complete source code of the [Python standard library](https://github.com/python/cpython/tree/main/Lib) directory. After the necessary conversions required, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/python/cpython/blob/main/Lib/tokenize.py)).
+The token text lists matched exactly (100%). Naturally, this does not rule out the possibility that the lexer may still contain bugs.
 
 ### Limitations:
 
@@ -46,8 +43,8 @@ For reliable analysis, it is recommended to verify before running the lexer/pars
 
 [Python 3.15 Lexical Analysis](https://docs.python.org/3.15/reference/lexical_analysis.html)
 
-[cpython](https://github.com/python/cpython)
+[CPython](https://github.com/python/cpython)
 
 [ANTLR4 parser for Python 2.7.18](https://github.com/RobEin/ANTLR4-parser-for-Python-2.7.18)
 
-[ANTLR4 parser for Python 3.8](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8.12)
+[ANTLR4 parser for Python 3.8](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8.20)
