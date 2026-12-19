@@ -1,4 +1,4 @@
-# Nov. 25, 2026
+# Dec. 19, 2026
 
 - updated the parser grammar for Python 3.15.3
 - added the `lazy` soft keyword
