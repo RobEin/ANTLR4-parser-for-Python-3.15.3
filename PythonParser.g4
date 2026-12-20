@@ -24,10 +24,10 @@ THE SOFTWARE.
 
 
  /*
-  * Project      : an ANTLR4 parser grammar for Python 3 programming language based on 
+  * Project      : an ANTLR4 parser grammar for Python 3 programming language based on
   *                the official PEG parser grammar
   *                https://github.com/RobEin/ANTLR4-parser-for-Python-3.15
-  *  
+  *
   * Developed by : Robert Einhorn
   *
   */
@@ -43,21 +43,21 @@ options { tokenVocab=PythonLexer; }
 
  /*
   * https://docs.python.org/3/reference/grammar.html
-  * 
+  *
   * For easy comparison, each rule starts on the same numbered line as in the original PEG grammar.
   *
   * If the ; rule terminator is on a newline, it indicates that the structure of the current rule has changed compared to the original PEG grammar.
-  * 
+  *
   * The if_expression rule has been removed, and the expression rule has been replaced by an labelled alternative called if_expression.
-  * 
+  *
   * Replaced left recursion with iterative forms in six operator rules: bitwise_or, bitwise_xor, bitwise_and, shift_expr, sum, and term.
-  * 
+  *
   * The redundant tstring_format_spec_replacement_field rule has been removed, and tstring_replacement_field is used instead.
-  * 
+  *
   * The NAME token can only be used in the name_except_underscore rule, not elsewhere in the grammar due to support for soft keywords.
   *
-  * 
-  * 
+  *
+  *
   */
 
 // STARTING RULES
@@ -95,7 +95,7 @@ simple_stmts
 simple_stmt
     : assignment
     | type_alias
-    | import_stmt    
+    | import_stmt
     | star_expressions
     | return_stmt
     | raise_stmt
@@ -547,7 +547,7 @@ expressions
     ;
 
 
-expression 
+expression
     : disjunction ('if' disjunction 'else' expression)? # if_expression // Check for the presence of the IF token to distinguish conditional expressions.
     | lambdef # lamb_def
     ;
